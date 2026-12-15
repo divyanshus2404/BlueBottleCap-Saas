@@ -7,6 +7,10 @@ export const MagneticWrapper: React.FC<{ children: React.ReactNode, strength?: n
 
   useEffect(() => {
     if (!ref.current) return;
+
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (prefersReducedMotion) return;
     
     const magnetic = ref.current;
     
